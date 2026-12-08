@@ -8,7 +8,8 @@ import java.util.function.Consumer;
 
 import static de.endrullis.lazyseq.LazySeq.cons;
 import static de.endrullis.lazyseq.LazySeq.of;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -28,7 +29,7 @@ public class LazySeqForEachTest extends AbstractBaseTestCase {
 		empty.forEach(consumerMock);
 
 		//then
-		verifyZeroInteractions(consumerMock);
+		verifyNoInteractions(consumerMock);
 	}
 
 	@Test
@@ -41,7 +42,7 @@ public class LazySeqForEachTest extends AbstractBaseTestCase {
 
 		//then
 		Mockito.verify(consumerMock).accept(1);
-		verifyZeroInteractions(consumerMock);
+		verifyNoMoreInteractions(consumerMock);
 	}
 
 	@Test
@@ -56,7 +57,7 @@ public class LazySeqForEachTest extends AbstractBaseTestCase {
 		Mockito.verify(consumerMock).accept(2);
 		Mockito.verify(consumerMock).accept(3);
 		Mockito.verify(consumerMock).accept(4);
-		verifyZeroInteractions(consumerMock);
+		verifyNoMoreInteractions(consumerMock);
 	}
 
 	@Test
@@ -71,7 +72,7 @@ public class LazySeqForEachTest extends AbstractBaseTestCase {
 		Mockito.verify(consumerMock).accept(2);
 		Mockito.verify(consumerMock).accept(3);
 		Mockito.verify(consumerMock).accept(4);
-		verifyZeroInteractions(consumerMock);
+		verifyNoMoreInteractions(consumerMock);
 	}
 
 	@Test
@@ -86,7 +87,7 @@ public class LazySeqForEachTest extends AbstractBaseTestCase {
 		Mockito.verify(consumerMock).accept(5);
 		Mockito.verify(consumerMock).accept(6);
 		Mockito.verify(consumerMock).accept(7);
-		verifyZeroInteractions(consumerMock);
+		verifyNoMoreInteractions(consumerMock);
 	}
 
 }

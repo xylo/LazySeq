@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import static de.endrullis.lazyseq.LazySeq.numbers;
 import static de.endrullis.lazyseq.LazySeq.of;
 import static org.fest.assertions.api.Assertions.assertThat;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -69,7 +69,7 @@ public class LazySeqMapTest extends AbstractBaseTestCase {
 		seq.map(String::valueOf);
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	@Test

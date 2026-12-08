@@ -9,7 +9,7 @@ import static de.endrullis.lazyseq.LazySeq.numbers;
 import static de.endrullis.lazyseq.LazySeq.of;
 import static org.fest.assertions.api.Assertions.assertThat;
 import static org.fest.assertions.api.Assertions.failBecauseExceptionWasNotThrown;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -91,7 +91,7 @@ public class LazySeqTakeTest extends AbstractBaseTestCase {
 		infinite.take(10);
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 }

@@ -10,7 +10,7 @@ import static de.endrullis.lazyseq.LazySeq.*;
 import static org.fest.assertions.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -167,7 +167,7 @@ public class LazySeqAnyMatchTest extends AbstractBaseTestCase {
 		lazy.anyMatch(s -> !s.isEmpty());
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	@Test

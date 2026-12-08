@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import static de.endrullis.lazyseq.LazySeq.*;
 import static de.endrullis.lazyseq.samples.Seqs.primes;
 import static org.fest.assertions.api.Assertions.assertThat;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -131,7 +131,7 @@ public class LazySeqTakeWhileTest extends AbstractBaseTestCase {
 		seq.takeWhile(String::isEmpty);
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 }

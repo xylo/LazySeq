@@ -230,7 +230,7 @@ public class LazySeqIteratorTest extends AbstractBaseTestCase {
 		lazy.iterator();
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	/*

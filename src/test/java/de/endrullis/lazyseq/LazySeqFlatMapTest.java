@@ -10,7 +10,7 @@ import static de.endrullis.lazyseq.LazySeq.of;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.fest.assertions.api.Assertions.assertThat;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -69,7 +69,7 @@ public class LazySeqFlatMapTest extends AbstractBaseTestCase {
 		assertThat(flat.get(0)).isEqualTo(1);
 		assertThat(flat.get(1)).isEqualTo(0);
 		assertThat(flat.get(2)).isEqualTo(-1);
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	@Test

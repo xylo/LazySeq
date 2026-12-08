@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [ '8', '11' ]
+        java: [ '8', '11', '17' ]
     name: Java ${{ matrix.java }}
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +26,7 @@ jobs:
 
       - name: Build and test
         run: mvn -B -V verify
+
+      - name: Check release packaging (sources, javadoc)
+        if: matrix.java == '17'
+        run: mvn -B -P release -Dgpg.skip -DskipTests package

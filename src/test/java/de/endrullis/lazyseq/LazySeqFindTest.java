@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 import static de.endrullis.lazyseq.LazySeq.*;
 import static org.fest.assertions.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * @author Tomasz Nurkiewicz
@@ -58,7 +58,7 @@ public class LazySeqFindTest extends AbstractBaseTestCase {
 		generated.find(s -> !s.isEmpty());
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	@Test

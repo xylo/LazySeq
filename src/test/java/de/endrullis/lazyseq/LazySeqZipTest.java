@@ -6,7 +6,7 @@ import org.testng.annotations.Test;
 import static de.endrullis.lazyseq.LazySeq.*;
 import static de.endrullis.lazyseq.samples.Seqs.primes;
 import static org.fest.assertions.api.Assertions.assertThat;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 
 /**
@@ -186,8 +186,8 @@ public class LazySeqZipTest extends AbstractBaseTestCase {
 		first.zip(second, (a, b) -> a + b);
 
 		//then
-		verifyZeroInteractions(firstSupplier);
-		verifyZeroInteractions(secondSupplier);
+		verifyNoInteractions(firstSupplier);
+		verifyNoInteractions(secondSupplier);
 	}
 
 }

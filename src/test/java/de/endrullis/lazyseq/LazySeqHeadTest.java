@@ -70,7 +70,7 @@ public class LazySeqHeadTest extends AbstractBaseTestCase {
 		lazy.head();
 
 		//then
-		verifyZeroInteractions(supplierMock);
+		verifyNoInteractions(supplierMock);
 	}
 
 	@Test
