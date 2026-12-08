@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/xylo/LazySeq.svg?branch=master)](https://travis-ci.org/xylo/LazySeq)
+[![Build](https://github.com/xylo/LazySeq/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/xylo/LazySeq/actions/workflows/build.yml)
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/de.endrullis.lazyseq/lazyseq/badge.svg)](https://maven-badges.herokuapp.com/maven-central/de.endrullis.lazyseq/lazyseq)
 
 # Lazy sequences implementation for Java 8+
@@ -594,7 +594,7 @@ When working with possibly infinite data structures, care must be taken. Avoid c
 
 ## Maturity
 
-[![Build Status](https://travis-ci.org/xylo/LazySeq.svg?branch=master)](https://travis-ci.org/xylo/LazySeq)
+[![Build](https://github.com/xylo/LazySeq/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/xylo/LazySeq/actions/workflows/build.yml)
 
 ### Quality
 
