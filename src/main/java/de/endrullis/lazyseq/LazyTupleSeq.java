@@ -139,12 +139,23 @@ public class LazyTupleSeq<K,V> extends LazySeq<Tuple<K,V>> {
 		return empty;
 	}
 
+	/**
+	 * Returns the tuples sorted by the natural order of their keys and, for equal keys, of their values.
+	 * Keys and values have to be {@link Comparable}.
+	 *
+	 * @return the tuples sorted by key, then by value
+	 */
 	@NotNull
 	@Override
 	public LazyTupleSeq<K, V> sorted() {
 		return sorted((o1, o2) -> {
-			final Comparable<Tuple<K, V>> co1 = cast(o1);
-			return co1.compareTo(o2);
+			final Comparable<K> key1 = cast(o1._1);
+			final int keyComparison = key1.compareTo(o2._1);
+			if (keyComparison != 0) {
+				return keyComparison;
+			}
+			final Comparable<V> value1 = cast(o1._2);
+			return value1.compareTo(o2._2);
 		});
 	}
 

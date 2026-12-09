@@ -71,6 +71,57 @@ public class LazySeqStreamTest extends AbstractBaseTestCase {
 		assertThat(min).isEqualTo(Optional.of(5));
 	}
 
+	@Test
+	public void shouldSupportFurtherTerminalOperations() throws Exception {
+		//given
+		final LazySeq<Integer> oneToFive = numbers(1).take(5);
+
+		//then
+		assertThat(oneToFive.stream().reduce(0, Integer::sum)).isEqualTo(15);
+		assertThat(oneToFive.stream().reduce(Integer::sum)).isEqualTo(Optional.of(15));
+		assertThat(oneToFive.stream().reduce(0, (acc, i) -> acc + i, Integer::sum)).isEqualTo(15);
+		assertThat(oneToFive.stream().max((a, b) -> a - b)).isEqualTo(Optional.of(5));
+		assertThat(oneToFive.stream().count()).isEqualTo(5L);
+		assertThat(oneToFive.stream().anyMatch(i -> i == 3)).isTrue();
+		assertThat(oneToFive.stream().allMatch(i -> i > 0)).isTrue();
+		assertThat(oneToFive.stream().noneMatch(i -> i > 5)).isTrue();
+		assertThat(oneToFive.stream().findFirst()).isEqualTo(Optional.of(1));
+		assertThat(oneToFive.stream().findAny()).isEqualTo(Optional.of(1));
+		assertThat(LazySeq.<Integer>empty().stream().findFirst()).isEqualTo(Optional.empty());
+		assertThat(oneToFive.stream().toArray()).isEqualTo(new Object[]{1, 2, 3, 4, 5});
+		assertThat(oneToFive.stream().toArray(Integer[]::new)).isEqualTo(new Integer[]{1, 2, 3, 4, 5});
+	}
+
+	@Test
+	public void shouldPeekAndIterate() throws Exception {
+		//given
+		final List<Integer> peeked = new ArrayList<>();
+		final List<Integer> iterated = new ArrayList<>();
+
+		//when
+		numbers(1).take(3).stream().peek(peeked::add).iterator().forEachRemaining(iterated::add);
+		numbers(1).take(3).stream().sorted((a, b) -> b - a).forEachOrdered(iterated::add);
+
+		//then
+		assertThat(peeked).containsExactly(1, 2, 3);
+		assertThat(iterated).containsExactly(1, 2, 3, 3, 2, 1);
+	}
+
+	@Test
+	public void shouldRunCloseHandlers() throws Exception {
+		//given
+		final List<String> closed = new ArrayList<>();
+		final Stream<Integer> stream = numbers(1).take(3).stream().onClose(() -> closed.add("closed"));
+
+		//when
+		stream.close();
+
+		//then
+		assertThat(closed).containsExactly("closed");
+		assertThat(stream.isParallel()).isFalse();
+		assertThat(stream.parallel().isParallel()).isFalse();
+	}
+
 	private Stream<Integer> stackedStream(LazySeq<Integer> stream) {
 		return stream.stream().
 				map(n -> n + 1).

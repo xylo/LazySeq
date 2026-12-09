@@ -585,7 +585,7 @@ public abstract class LazySeq<E> extends AbstractList<E> {
 
 	@NotNull
 	public Option<E> reduce(@NotNull BinaryOperator<E> accumulator) {
-		if (isEmpty() || tail().isEmpty()) {
+		if (isEmpty()) {
 			return Option.empty();
 		}
 		return Option.of(tail().reduce(head(), accumulator));
@@ -624,6 +624,9 @@ public abstract class LazySeq<E> extends AbstractList<E> {
 
 	@NotNull
 	private Option<E> greatestByComparator(@NotNull Comparator<? super E> comparator) {
+		if (isEmpty()) {
+			return Option.empty();
+		}
 		if (tail().isEmpty()) {
 			return Option.of(head());
 		}
