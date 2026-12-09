@@ -1,7 +1,7 @@
 package de.endrullis.lazyseq;
 
 import de.endrullis.lazyseq.samples.Seqs;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.testng.annotations.Test;
 
 import static de.endrullis.lazyseq.LazySeq.of;
