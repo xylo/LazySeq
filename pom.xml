@@ -150,6 +150,28 @@
 				</configuration>
 			</plugin>
 
+			<!-- Test coverage; report in target/site/jacoco (used for the coverage badge). -->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.16</version>
+				<executions>
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
 			<!-- Creating site -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

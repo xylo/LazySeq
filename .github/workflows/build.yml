@@ -14,6 +14,8 @@ jobs:
       matrix:
         java: [ '8', '11', '17', '21', '25' ]
     name: Java ${{ matrix.java }}
+    permissions:
+      contents: write   # for pushing the coverage badge to the branch "badges"
     steps:
       - uses: actions/checkout@v7
 
@@ -30,3 +32,28 @@ jobs:
       - name: Check release packaging (sources, javadoc)
         if: matrix.java == '17'
         run: mvn -B -P release -Dgpg.skip -DskipTests package
+
+      # Coverage badge: generated from the JaCoCo report of the Java 17 build on master and
+      # force-pushed as the only file of the branch "badges", so master gets no bot commits.
+      - name: Generate coverage badge
+        if: matrix.java == '17' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: cicirello/jacoco-badge-generator@v2
+        with:
+          jacoco-csv-file: target/site/jacoco/jacoco.csv
+          badges-directory: badges
+          generate-branches-badge: false
+
+      - name: Publish coverage badge
+        if: matrix.java == '17' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/badges"
+          cp badges/jacoco.svg "$RUNNER_TEMP/badges/"
+          cd "$RUNNER_TEMP/badges"
+          git init -q -b badges
+          git add jacoco.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "coverage badge for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
