@@ -10,7 +10,7 @@ Add the following dependency to your pom.xml:
 	<dependency>
 		<groupId>de.endrullis.lazyseq</groupId>
 		<artifactId>lazyseq</artifactId>
-		<version>1.0.0</version>
+		<version>1.0.3</version>
 	</dependency>
 
 ## About this fork
