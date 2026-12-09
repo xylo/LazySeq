@@ -1,5 +1,5 @@
 [![Build](https://github.com/xylo/LazySeq/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/xylo/LazySeq/actions/workflows/build.yml)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/de.endrullis.lazyseq/lazyseq/badge.svg)](https://maven-badges.herokuapp.com/maven-central/de.endrullis.lazyseq/lazyseq)
+[![Maven Central](https://img.shields.io/maven-central/v/de.endrullis.lazyseq/lazyseq)](https://central.sonatype.com/artifact/de.endrullis.lazyseq/lazyseq)
 
 # Lazy sequences implementation for Java 8+
 
