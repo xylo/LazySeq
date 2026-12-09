@@ -12,6 +12,10 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.scm.id>github</project.scm.id>
+		<!-- Java 8 is the baseline. On JDK 9+ the profile "java-release" uses release instead,
+		     which also checks that only Java 8 APIs are used. -->
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
 	</properties>
 
 	<licenses>
@@ -122,11 +126,11 @@
 			<!-- Compile the project. -->
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.1</version>
+				<version>3.16.0</version>
 				<configuration>
-					<source>1.8</source>
-					<target>1.8</target>
-					<compilerArgument>-Xlint:unchecked</compilerArgument>
+					<compilerArgs>
+						<arg>-Xlint:unchecked</arg>
+					</compilerArgs>
 				</configuration>
 			</plugin>
 
@@ -150,6 +154,30 @@
 	</reporting>
 
 	<profiles>
+		<!-- On JDK 9+ compile with release 8 (JDK 8 itself does not know this option). -->
+		<profile>
+			<id>java-release</id>
+			<activation>
+				<jdk>[9,)</jdk>
+			</activation>
+			<properties>
+				<maven.compiler.release>8</maven.compiler.release>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-compiler-plugin</artifactId>
+						<configuration>
+							<compilerArgs combine.children="append">
+								<!-- Hide the "source/target 8 is obsolete" warnings of newer JDKs. -->
+								<arg>-Xlint:-options</arg>
+							</compilerArgs>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
 		<!-- Publishing to Maven Central via the Central Portal (central.sonatype.com).
 		     Used by .github/workflows/release.yml: mvn -P release deploy -->
 		<profile>
